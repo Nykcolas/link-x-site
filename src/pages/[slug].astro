@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { company, PLACEHOLDER } from '../data/legal';
+import { site } from '../data/site';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('legal');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+const v = (s: string) => s || PLACEHOLDER;
+const rows: [string, string][] = [
+  ['Razão social', v(company.legalName)],
+  ['Nome fantasia', company.tradeName],
+  ['CNPJ', v(company.cnpj)],
+  ['Inscrição Estadual (PB)', v(company.stateRegistration)],
+  ['Endereço', `${site.address.street} - ${site.address.district}, ${site.address.city} - ${site.address.state}, ${site.address.zip}`],
+];
+---
+
+<Base title={`${doc.data.title} | LinkX Telecom`} description={doc.data.description} path={`/${doc.id}`}>
+  <article class="relative mx-auto max-w-3xl px-5 pb-24 pt-40">
+    <a href="/" class="text-sm font-bold text-lime hover:underline">&larr; Voltar ao site</a>
+    <h1 class="mt-6 text-4xl font-black uppercase leading-tight md:text-5xl">{doc.data.title}</h1>
+    <p class="mt-2 text-sm text-white/50">Última atualização: {doc.data.updated}</p>
+
+    <aside class="glass mt-8 rounded-2xl p-5 text-sm">
+      <h2 class="mb-3 text-xs font-extrabold uppercase tracking-widest text-lime">Identificação do fornecedor</h2>
+      <dl class="grid gap-x-6 gap-y-2 sm:grid-cols-[10rem_1fr]">
+        {rows.map(([k, val]) => (<><dt class="font-bold text-white/60">{k}</dt><dd>{val}</dd></>))}
+      </dl>
+    </aside>
+
+    <div class="prose-legal mt-10">
+      <Content />
+    </div>
+  </article>
+</Base>

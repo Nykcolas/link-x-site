@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import { plans, planFeatures, planPrice } from '../data/plans';
+import { waUrl } from '../lib/whatsapp';
+---
+
+<section id="planos" class="relative overflow-hidden bg-gradient-to-b from-navy via-ink to-navy py-24 md:py-32">
+  <div class="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-lime to-transparent"></div>
+  <!-- Com JS: cena fixa (pin); a trilha desliza para o lado com o scroll. Sem JS / reduced-motion: grid (desktop) ou carrossel com snap (mobile). -->
+  <div data-plans-fit class="mx-auto w-full max-w-7xl">
+    <header class="mx-auto max-w-3xl px-5 text-center">
+      <p data-reveal="up" class="text-sm font-bold uppercase tracking-[0.35em] text-lime">Planos</p>
+      <h2 data-split class="mt-4 text-4xl font-black uppercase leading-none md:text-6xl">Escolha a sua <span class="text-gradient">velocidade</span></h2>
+      <p data-reveal="up" class="mt-5 text-lg text-white/75">
+        Fibra óptica em Campina Grande e Cajazeiras. Valores mensais para novos clientes, com fidelidade de 12 meses.
+      </p>
+    </header>
+
+    <div data-plans-viewport class="px-5 md:px-0">
+    <div id="plans-track" class="-mx-5 mt-16 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 pt-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+      {
+        plans.map((p, i) => (
+          <div data-plan class="relative w-[82%] shrink-0 snap-center md:w-auto">
+            {p.featured && (
+              <span class="absolute -top-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-lime px-4 py-1.5 text-xs font-black uppercase tracking-wider text-ink shadow-lg shadow-lime/40">
+                <Icon name="star" class="h-3.5 w-3.5 fill-ink" /> Mais vendido
+              </span>
+            )}
+            <div data-tilt class:list={[p.featured ? 'ring-spin' : '', 'h-full']}>
+              <article class:list={['plan-card relative flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-white text-navy', !p.featured && 'border-2 border-lime/60']}>
+                <div class="flex items-center gap-4 px-6 pb-4 pt-8">
+                  <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-lime text-white shadow-lg shadow-lime/40">
+                    <Icon name="gauge" class="h-8 w-8" />
+                  </span>
+                  <p class="flex items-baseline gap-2 font-black leading-none">
+                    <span class="text-5xl tracking-tight">{p.speed}</span>
+                    <span class="text-xl">{p.unit}</span>
+                  </p>
+                </div>
+
+                <div class="mx-6 h-0.5 bg-lime/70"></div>
+
+                <p class="flex items-end justify-center gap-1 px-6 pb-2 pt-5 font-black leading-none text-navy">
+                  <span class="mb-3 text-xl">R$</span>
+                  <span class="text-7xl tracking-tight tabular-nums" data-count={p.priceInt}>{p.priceInt}</span>
+                  <span class="mb-2 flex flex-col text-left">
+                    <span class="text-2xl">,{p.priceCents}</span>
+                    <span class="text-sm font-bold text-navy/70">mensal</span>
+                  </span>
+                </p>
+
+                <ul class="space-y-2.5 px-6 pb-6 pt-4 text-sm font-semibold text-navy/80">
+                  {planFeatures.map((f) => (
+                    <li class="flex items-center gap-2.5"><Icon name="check" class="h-4 w-4 text-lime" /> {f}</li>
+                  ))}
+                  {p.cdnTv && (
+                    <li class="flex items-center gap-2.5 font-extrabold text-royal"><Icon name="tv" class="h-4 w-4" /> CDN TV disponível</li>
+                  )}
+                </ul>
+
+                <div class="mt-auto px-6 pb-6">
+                  <a
+                    href={waUrl(`Olá! Quero assinar o plano ${p.label} (R$ ${planPrice(p)}/mês).`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track="plan"
+                    data-track-source={`plano-${p.id}`}
+                    class:list={['btn w-full', p.featured ? 'btn-primary' : 'bg-navy text-white hover:bg-royal']}
+                  >
+                    Eu quero <Icon name="arrow-right" class="h-4 w-4" />
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    </div>
+
+    <div id="plans-dots" class="mt-4 flex justify-center gap-2 md:hidden" aria-hidden="true"></div>
+
+    <p data-plans-note class="mx-auto mt-10 max-w-3xl px-5 text-center text-xs leading-relaxed text-white/55">
+      Preços para novos clientes com fidelidade de 12 meses. A CDN TV está disponível somente a partir do plano 500 MEGA. Consulte condições, disponibilidade no seu endereço e prazo de instalação no atendimento.
+    </p>
+  </div>
+</section>

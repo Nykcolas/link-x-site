@@ -1,0 +1,90 @@
+---
+import Icon from './Icon.astro';
+import { promo } from '../data/plans';
+import { waUrl } from '../lib/whatsapp';
+
+const [int, cents] = promo.price.split(',');
+---
+
+<section id="cdn-tv" class="relative overflow-hidden bg-sun py-20 text-navy md:py-28">
+  <div class="absolute -left-24 top-10 h-72 w-72 rounded-full bg-white/40 blur-3xl" data-parallax="0.2"></div>
+  <div class="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-royal/25 blur-3xl" data-parallax="0.3"></div>
+  <div class="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(#021024_1.5px,transparent_1.5px)] [background-size:22px_22px]"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2">
+    <div>
+      <p data-reveal="up" class="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-2 text-xs font-black uppercase tracking-widest text-sun">
+        <Icon name="tv" class="h-4 w-4" /> Promoção para novos clientes
+      </p>
+      <h2 data-split class="mt-5 text-4xl font-black uppercase leading-[0.95] md:text-5xl xl:text-6xl">
+        Internet <span class="text-royal">+ CDN TV</span>
+      </h2>
+      <p data-reveal="up" class="mt-5 max-w-lg text-lg font-semibold text-navy/85">
+        Planos a partir de
+      </p>
+
+      <div data-reveal="scale" class="mt-2 flex items-end gap-2 leading-none">
+        <span class="mb-4 text-3xl font-black md:text-4xl">R$</span>
+        <span class="text-[7rem] font-black tracking-tighter tabular-nums md:text-[10rem]" data-count={int}>{int}</span>
+        <span class="mb-4 text-5xl font-black md:mb-7 md:text-6xl">,{cents}</span>
+      </div>
+      <p data-reveal="up" class="mt-2 inline-block -skew-x-6 rounded-xl bg-navy px-5 py-2 text-sm font-black uppercase tracking-wider text-white md:text-base">
+        nos {promo.months} primeiros meses
+      </p>
+
+      <ul data-reveal="up" class="mt-8 space-y-2 font-bold">
+        <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-royal" /> Promoção válida por {promo.months} meses para novos clientes</li>
+        <li class="flex items-center gap-2"><Icon name="check" class="h-5 w-5 text-royal" /> CDN TV disponível somente a partir do plano {promo.minPlanLabel}</li>
+      </ul>
+
+      <div data-reveal="up" class="mt-9 flex flex-wrap gap-4">
+        <a
+          href={waUrl('Olá! Quero saber mais sobre a promoção Internet + CDN TV.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp"
+          data-track-source="cdn-tv"
+          data-magnetic
+          class="btn bg-navy text-white hover:bg-royal"
+        >
+          <Icon name="whatsapp" class="h-5 w-5" /> Quero o combo
+        </a>
+        <button type="button" data-modal-open="modal-promo" class="btn border-2 border-navy/30 text-navy hover:border-navy">
+          Ver condições
+        </button>
+      </div>
+    </div>
+
+    <div class="relative">
+      <!-- TV ilustrativa -->
+      <div data-reveal="right" class="relative mx-auto max-w-xl">
+        <div class="rounded-[1.6rem] border-[10px] border-navy bg-navy shadow-2xl shadow-navy/40">
+          <div class="relative grid aspect-video place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-royal via-navy to-ink">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(166,240,107,0.35),transparent_55%)]"></div>
+            <div class="relative text-center">
+              <p class="text-5xl font-black tracking-tight text-white md:text-7xl">CDN<span class="text-sun"> TV</span></p>
+              <p class="mt-1 text-xs font-bold uppercase tracking-[0.4em] text-neon">premium</p>
+              <span class="mx-auto mt-4 grid h-14 w-14 place-items-center rounded-full bg-sun text-navy shadow-lg shadow-sun/40">
+                <svg viewBox="0 0 24 24" class="h-6 w-6 translate-x-0.5 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="mx-auto h-5 w-1/3 rounded-b-xl bg-navy"></div>
+        <div class="mx-auto h-2 w-1/2 rounded-full bg-navy/60"></div>
+      </div>
+
+      <!-- Chip -->
+      <div data-reveal="up" class="relative -mt-6 ml-auto w-full max-w-sm rotate-2 rounded-3xl bg-navy p-5 text-white shadow-2xl md:-mt-10 md:mr-0">
+        <span class="absolute -top-3 right-4 rounded-full bg-sun px-3 py-1 text-[11px] font-black uppercase tracking-wider text-navy">Em breve</span>
+        <div class="flex items-center gap-4">
+          <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-lime text-ink"><Icon name="sim" class="h-8 w-8" /></span>
+          <div>
+            <p class="text-xl font-black leading-tight">Chip LinkX</p>
+            <p class="text-sm font-semibold text-neon">Plano pré-pago · em breve</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

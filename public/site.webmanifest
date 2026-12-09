@@ -1,0 +1,12 @@
+{
+  "name": "LinkX Telecom",
+  "short_name": "LinkX",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#010814",
+  "theme_color": "#021024",
+  "icons": [
+    { "src": "/favicon.webp", "sizes": "any", "type": "image/webp" }
+  ]
+}

@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-horizontal-branca.webp';
+import Icon from './Icon.astro';
+import { waUrl } from '../lib/whatsapp';
+
+const links = [
+  { href: '/#viagem', label: 'Jornada' },
+  { href: '/#planos', label: 'Planos' },
+  { href: '/#cdn-tv', label: 'CDN TV' },
+  { href: '/#empresas', label: 'Empresas' },
+  { href: '/#cobertura', label: 'Cobertura' },
+  { href: '/#faq', label: 'Dúvidas' },
+  { href: '/#contato', label: 'Contato' },
+];
+---
+
+<header id="site-header" class="group/h fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 transition-all duration-500 md:pt-5">
+  <div
+    id="header-bar"
+    class="glass flex w-full max-w-7xl items-center justify-between gap-4 rounded-full bg-navy/60 px-4 py-2.5 shadow-2xl shadow-black/30 transition-all duration-500 md:px-7 md:py-3 [[data-scrolled]_&]:max-w-6xl [[data-scrolled]_&]:bg-navy/85 [[data-scrolled]_&]:py-2"
+  >
+    <a href="/" aria-label="LinkX Telecom - página inicial" class="shrink-0">
+      <Image src={logo} alt="LinkX Telecom" class="h-11 w-auto md:h-14 transition-all duration-500 [[data-scrolled]_&]:h-10 md:[[data-scrolled]_&]:h-11" loading="eager" fetchpriority="high" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-1 lg:flex">
+      {
+        links.map((l) => (
+          <a href={l.href} class="relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-white/85 transition-colors hover:text-neon xl:px-4">
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button type="button" data-modal-open="modal-app" class="hidden rounded-full border border-white/20 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white/90 transition hover:border-neon hover:text-neon 2xl:block">
+        Central do cliente
+      </button>
+      <a
+        href={waUrl('Olá! Quero assinar a LinkX Telecom.')}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="whatsapp"
+        data-track-source="header"
+        data-magnetic
+        class="btn btn-primary !px-5 !py-2.5 !text-xs max-sm:hidden"
+      >
+        <Icon name="whatsapp" class="h-4 w-4" /> Assinar
+      </a>
+      <button
+        id="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-overlay"
+        aria-label="Abrir menu"
+        class="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-lime lg:hidden"
+      >
+        <Icon name="menu" class="h-6 w-6" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="menu-overlay"
+    class="invisible fixed inset-0 -z-10 flex flex-col justify-center bg-ink/95 px-8 opacity-0 backdrop-blur-xl transition-opacity duration-300 data-[open]:visible data-[open]:opacity-100 lg:hidden"
+    aria-hidden="true"
+  >
+    <nav aria-label="Menu móvel" class="flex flex-col gap-2">
+      {
+        links.map((l) => (
+          <a href={l.href} data-menu-link class="text-3xl font-black uppercase text-white transition hover:pl-2 hover:text-neon">
+            {l.label}
+          </a>
+        ))
+      }
+      <button type="button" data-modal-open="modal-app" data-menu-link class="mt-4 text-left text-lg font-bold uppercase text-lime">Central do cliente</button>
+    </nav>
+    <a
+      href={waUrl('Olá! Quero assinar a LinkX Telecom.')}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-track="whatsapp"
+      data-track-source="menu-mobile"
+      class="btn btn-primary mt-8 self-start"
+    >
+      <Icon name="whatsapp" class="h-5 w-5" /> Assinar pelo WhatsApp
+    </a>
+  </div>
+</header>

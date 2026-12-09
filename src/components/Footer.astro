@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-horizontal-branca.webp';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { company, missingLegalFields, PLACEHOLDER } from '../data/legal';
+
+const missing = missingLegalFields();
+if (import.meta.env.PROD && missing.length) {
+  console.warn(`\n[legal] Campos pendentes em src/data/legal.ts: ${missing.join(', ')}\n`);
+}
+const show = (v: string) => v || (import.meta.env.DEV ? PLACEHOLDER : '');
+const year = new Date().getFullYear();
+
+const legalLinks = [
+  { href: '/politica-de-privacidade', label: 'Política de Privacidade' },
+  { href: '/politica-de-cookies', label: 'Política de Cookies' },
+  { href: '/termos-de-uso', label: 'Termos de Uso' },
+];
+---
+
+<footer class="relative border-t-4 border-lime bg-navy pt-16 text-white/75">
+  <div class="mx-auto max-w-7xl px-5">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <Image src={logo} alt="LinkX Telecom" class="h-16 w-auto" loading="lazy" />
+        <p class="mt-5 max-w-xs text-sm leading-relaxed">A internet que conecta você aos melhores momentos. Fibra óptica em Campina Grande e Cajazeiras.</p>
+        <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram da LinkX Telecom" class="mt-5 inline-grid h-11 w-11 place-items-center rounded-full bg-white/10 text-lime transition hover:bg-lime hover:text-ink">
+          <Icon name="instagram" class="h-5 w-5" />
+        </a>
+      </div>
+
+      <nav aria-label="Rodapé: links rápidos">
+        <h3 class="mb-4 border-l-4 border-lime pl-3 text-sm font-extrabold uppercase text-white">Links rápidos</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a class="hover:text-neon" href="/#planos">Planos</a></li>
+          <li><a class="hover:text-neon" href="/#cdn-tv">Internet + CDN TV</a></li>
+          <li><a class="hover:text-neon" href="/#cobertura">Cobertura</a></li>
+          <li><a class="hover:text-neon" href="/#faq">Dúvidas frequentes</a></li>
+          <li><a class="hover:text-neon" href="/#contato">Fale conosco</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Rodapé: para empresas">
+        <h3 class="mb-4 border-l-4 border-lime pl-3 text-sm font-extrabold uppercase text-white">Para empresas</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a class="hover:text-neon" href="/#empresas">Pequenos negócios</a></li>
+          <li><a class="hover:text-neon" href="/#empresas">Link dedicado</a></li>
+          <li><a class="hover:text-neon" href="/#empresas">Eventos &amp; Wi-Fi</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="mb-4 border-l-4 border-lime pl-3 text-sm font-extrabold uppercase text-white">Contato</h3>
+        <ul class="space-y-4 text-sm">
+          <li class="flex gap-3"><Icon name="pin" class="mt-0.5 h-5 w-5 shrink-0 text-lime" />
+            <a class="hover:text-neon" href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer">{site.address.street} - {site.address.district}, {site.address.city} - {site.address.state}, {site.address.zip}</a>
+          </li>
+          <li class="flex items-center gap-3"><Icon name="phone" class="h-5 w-5 shrink-0 text-lime" />
+            <a class="hover:text-neon" href={`tel:${site.whatsapp.tel}`}>{site.whatsapp.display}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 border-t border-white/10 py-8 text-xs leading-relaxed text-white/55">
+      <p>
+        <strong class="text-white/80">{show(company.legalName) || company.tradeName}</strong>
+        {show(company.legalName) && <> ({company.tradeName})</>}
+        {show(company.cnpj) && <> · CNPJ {show(company.cnpj)}</>}
+        {show(company.stateRegistration) && <> · IE-PB {show(company.stateRegistration)}</>}
+      </p>
+      <p class="mt-2">
+        Reclamações e ouvidoria: fale conosco pelo formulário (assunto "Ouvidoria") ou WhatsApp {site.whatsapp.display}. Se não for resolvido, você também pode procurar a
+        <a class="underline hover:text-neon" href="https://www.gov.br/anatel" target="_blank" rel="noopener noreferrer">Anatel</a> (telefone 1331) ou o
+        <a class="underline hover:text-neon" href="https://www.consumidor.gov.br" target="_blank" rel="noopener noreferrer">Consumidor.gov.br</a>.
+      </p>
+      <div class="mt-5 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+        <p>&copy; {year} {site.name}. Todos os direitos reservados.</p>
+        <ul class="flex flex-wrap gap-x-5 gap-y-2">
+          {legalLinks.map((l) => <li><a class="hover:text-neon" href={l.href}>{l.label}</a></li>)}
+          <li><button type="button" data-consent-open class="hover:text-neon">Preferências de cookies</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

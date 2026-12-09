@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { waUrl } from '../lib/whatsapp';
+---
+
+<section id="cobertura" class="relative overflow-hidden bg-royal py-24 md:py-32">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_80%_50%,rgba(122,193,66,0.35),transparent_60%)]"></div>
+  <div class="grid-bg absolute inset-0 opacity-70"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
+    <div>
+      <p data-reveal="up" class="text-sm font-bold uppercase tracking-[0.35em] text-neon">Área de cobertura</p>
+      <h2 data-split class="mt-4 text-4xl font-black uppercase leading-none md:text-6xl">Fibra óptica em <span class="text-neon">Campina Grande</span> e <span class="text-neon">Cajazeiras</span></h2>
+      <p data-reveal="up" class="mt-6 max-w-xl text-lg text-white/90">
+        Verifique agora se a nossa fibra chega à sua rua. É só informar o endereço para o nosso time e receber a confirmação de viabilidade.
+      </p>
+      <div data-reveal="up" class="mt-9 flex flex-wrap gap-4">
+        <a
+          href={waUrl('Olá! Quero consultar a viabilidade de internet fibra no meu endereço.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp"
+          data-track-source="cobertura"
+          data-magnetic
+          class="btn bg-white text-royal hover:bg-neon hover:text-ink"
+        >
+          <Icon name="pin" class="h-5 w-5" /> Consultar viabilidade
+        </a>
+      </div>
+    </div>
+
+    <!-- Radar -->
+    <div data-reveal="scale" class="relative mx-auto aspect-square w-full max-w-md">
+      <div class="absolute inset-0 rounded-full border border-white/25"></div>
+      <div class="absolute inset-[14%] rounded-full border border-white/25"></div>
+      <div class="absolute inset-[28%] rounded-full border border-white/25"></div>
+      <div class="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(166,240,107,0.5)_60deg,transparent_61deg)] animate-[spin_5s_linear_infinite]" style="mask-image:radial-gradient(circle,#000 0,#000 70%,transparent 71%)"></div>
+      <div class="absolute left-[30%] top-[34%]">
+        <span class="absolute inset-0 animate-ping-slow rounded-full bg-neon"></span>
+        <span class="relative block h-5 w-5 rounded-full border-4 border-ink bg-neon"></span>
+        <span class="glass absolute left-6 top-[-6px] whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold">Campina Grande</span>
+      </div>
+      <div class="absolute bottom-[26%] right-[22%]">
+        <span class="absolute inset-0 animate-ping-slow rounded-full bg-neon [animation-delay:1.2s]"></span>
+        <span class="relative block h-5 w-5 rounded-full border-4 border-ink bg-neon"></span>
+        <span class="glass absolute right-6 top-[-6px] whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold">Cajazeiras</span>
+      </div>
+      <div class="absolute inset-0 grid place-items-center">
+        <Icon name="wifi" class="h-14 w-14 text-white/30" />
+      </div>
+    </div>
+  </div>
+</section>

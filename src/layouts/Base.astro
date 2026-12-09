@@ -1,0 +1,168 @@
+---
+import '../styles/global.css';
+import { site, SITE_URL } from '../data/site';
+import { plans, planPrice } from '../data/plans';
+import { faq } from '../data/services';
+import { company } from '../data/legal';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import Modals from '../components/Modals.astro';
+import Preloader from '../components/Preloader.astro';
+import ScrollRail from '../components/ScrollRail.astro';
+import fontNormal from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import fontItalic from '@fontsource-variable/montserrat/files/montserrat-latin-wght-italic.woff2?url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+  noindex?: boolean;
+  home?: boolean;
+}
+const { title = site.title, description = site.description, path = '/', noindex = false, home = false } = Astro.props;
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = `${SITE_URL}/og-image.jpg`;
+
+const org = {
+  '@type': 'LocalBusiness',
+  '@id': `${SITE_URL}/#organization`,
+  name: site.name,
+  legalName: company.legalName || undefined,
+  taxID: company.cnpj || undefined,
+  url: SITE_URL,
+  logo: `${SITE_URL}/favicon.webp`,
+  image: ogImage,
+  telephone: site.whatsapp.tel,
+  priceRange: 'R$ 64,90 - R$ 129,90',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.zip,
+    addressCountry: 'BR',
+  },
+  areaServed: site.regions.map((name) => ({ '@type': 'City', name })),
+  sameAs: [site.social.instagram],
+  makesOffer: plans.map((p) => ({
+    '@type': 'Offer',
+    priceCurrency: 'BRL',
+    price: `${p.priceInt}.${p.priceCents}`,
+    itemOffered: { '@type': 'Service', name: `Internet fibra óptica ${p.label}`, provider: { '@id': `${SITE_URL}/#organization` } },
+  })),
+};
+const graph: object[] = [
+  org,
+  { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: site.name, inLanguage: 'pt-BR', publisher: { '@id': `${SITE_URL}/#organization` } },
+];
+if (home) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#021024" />
+    <link rel="preload" href={fontNormal} as="font" type="font/woff2" crossorigin />
+    {home && <link rel="preload" href={fontItalic} as="font" type="font/woff2" crossorigin />}
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="apple-touch-icon" href="/favicon.webp" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {site.env.gscVerification && <meta name="google-site-verification" content={site.env.gscVerification} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={jsonLd} />
+
+    <script is:inline define:vars={{ home }}>
+      // Estados iniciais de animação e preloader: só com JS e sem "reduzir movimento".
+      // O preloader aparece em todo carregamento da home (inclusive F5), exceto quando há uma posição a restaurar
+      // (F5/voltar com rolagem >= 50 px) ou uma âncora na URL: aí não faz sentido cobrir a tela.
+      (function () {
+        var d = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        d.classList.add('js');
+        var restore = 0, anchor = '';
+        if (home) {
+          // A restauração nativa roda antes dos pin-spacers existirem: fica manual e o motion/index.ts reposiciona.
+          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+          var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          var type = nav ? nav.type : 'navigate';
+          if (type === 'reload' || type === 'back_forward') {
+            try { restore = parseFloat(sessionStorage.getItem('linkx:scrollY')) || 0; } catch (e) {}
+          } else if (location.hash.length > 1 && location.hash !== '#home') {
+            anchor = location.hash;
+          }
+          if (restore < 50) restore = 0;
+          window.__restore = { y: restore, hash: anchor };
+          // Deep link: tira o #fragmento da URL para o navegador não competir com o salto do script
+          // (o motion/index.ts devolve o fragmento ao pousar).
+          if (anchor && history.replaceState) {
+            try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+          }
+        }
+        if (home && !restore && !anchor) d.classList.add('preloading');
+        // Se o script de motion nem chegou a rodar até o teto do preloader (10 s), libera o conteúdo estático.
+        setTimeout(function () {
+          if (!window.__motionReady) {
+            d.classList.remove('js'); d.classList.remove('preloading');
+            if (window.__restore && window.__restore.hash) location.hash = window.__restore.hash;
+          }
+        }, 10000);
+        // Rede de segurança final: teto (10 s) + saída do preloader.
+        setTimeout(function () { d.classList.remove('preloading'); }, 14000);
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-lime focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
+    >
+      Pular para o conteúdo
+    </a>
+    <div id="progress" class="fixed left-0 top-0 z-[70] h-1 w-full origin-left md:hidden bg-gradient-to-r from-lime via-neon to-royal" style="transform:scaleX(0)"></div>
+    {home && <Preloader />}
+    <canvas id="fx" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-0"></canvas>
+    <Header />
+    {home && <ScrollRail />}
+    <main id="conteudo" class="relative z-[1]">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingWhatsApp />
+    <Modals />
+    <ConsentBanner />
+    <script>
+      import '../scripts/ui';
+      import '../scripts/motion/index';
+      import '../scripts/analytics';
+    </script>
+  </body>
+</html>

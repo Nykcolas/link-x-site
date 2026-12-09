@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { waUrl } from '../lib/whatsapp';
+
+const actions = [
+  { icon: 'file', kicker: 'Acesse agora mesmo', title: 'Sua 2ª via do boleto', modal: 'modal-app' },
+  { icon: 'headset', kicker: 'Fale com o', title: 'Suporte técnico', href: waUrl('Olá, estou precisando de suporte técnico.'), source: 'quick-suporte' },
+  { icon: 'whatsapp', kicker: 'Compre seu plano', title: 'Pelo WhatsApp', href: waUrl('Olá! Quero assinar a LinkX Telecom.'), source: 'quick-assinar' },
+];
+---
+
+<section class="relative z-10 -mt-1 bg-navy py-12">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 px-5 lg:flex-row">
+    <h2 data-reveal="left" class="text-center text-2xl font-black uppercase italic leading-tight md:text-3xl lg:text-left">
+      Estamos online <span class="text-gradient">para atender você!</span>
+    </h2>
+    <div class="grid w-full gap-4 md:grid-cols-3 lg:w-auto">
+      {
+        actions.map((a, i) => {
+          const inner = (
+            <>
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-lime text-ink transition-transform group-hover:scale-110 group-hover:rotate-6">
+                <Icon name={a.icon} class="h-6 w-6" />
+              </span>
+              <span class="text-left">
+                <span class="block text-[11px] font-bold uppercase tracking-wider text-lime">{a.kicker}</span>
+                <span class="block font-extrabold leading-tight">{a.title}</span>
+              </span>
+            </>
+          );
+          const cls = 'group glass flex w-full items-center gap-4 rounded-2xl p-4 transition hover:-translate-y-1 hover:border-lime/60';
+          return (
+            <div data-reveal="up" style={`transition-delay:${i * 60}ms`}>
+              {a.modal ? (
+                <button type="button" data-modal-open={a.modal} class={cls}>{inner}</button>
+              ) : (
+                <a href={a.href} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-source={a.source} class={cls}>{inner}</a>
+              )}
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

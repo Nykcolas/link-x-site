@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-horizontal-branca.webp';
+---
+
+<!-- Só aparece com JS, em todo carregamento da home (a classe "preloading" vem do <head>). -->
+<div id="preloader" aria-hidden="true" class="fixed inset-0 z-[100]">
+  <div data-pre-panel="top" class="absolute inset-0 bg-ink" style="clip-path:polygon(0 0,100% 0,100% 38%,0 62%)">
+    <div class="grid-bg absolute inset-0"></div>
+  </div>
+  <div data-pre-panel="bottom" class="absolute inset-0 bg-ink" style="clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%)">
+    <div class="grid-bg absolute inset-0"></div>
+  </div>
+
+  <div data-pre-center class="absolute inset-0 grid place-items-center">
+    <div class="flex flex-col items-center gap-5">
+      <Image src={logo} alt="" class="h-14 w-auto md:h-16" loading="eager" />
+      <div class="relative h-60 w-60 md:h-72 md:w-72">
+        <svg viewBox="0 0 200 200" class="h-full w-full">
+          <defs>
+            <linearGradient id="pgGrad" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#004aad" />
+              <stop offset="0.55" stop-color="#7ac142" />
+              <stop offset="1" stop-color="#a6f06b" />
+            </linearGradient>
+            <filter id="pgGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <circle cx="100" cy="100" r="92" fill="rgba(2,16,36,.7)" stroke="rgba(255,255,255,.12)" stroke-width="1.5" />
+          <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="75 100" transform="rotate(135 100 100)" />
+          <circle data-pre-arc cx="100" cy="100" r="76" fill="none" stroke="url(#pgGrad)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" transform="rotate(135 100 100)" filter="url(#pgGlow)" />
+          <g data-pre-needle>
+            <path d="M98 100 L100 30 L102 100 Z" fill="#fff" filter="url(#pgGlow)" />
+          </g>
+          <circle cx="100" cy="100" r="8" fill="#021024" stroke="#a6f06b" stroke-width="3" />
+        </svg>
+        <p data-pre-value class="absolute inset-x-0 bottom-[14%] text-center text-2xl font-black tabular-nums text-white md:text-3xl">0 MEGA</p>
+      </div>
+      <div class="h-1 w-56 overflow-hidden rounded-full bg-white/10">
+        <div data-pre-bar class="h-full w-full origin-left bg-gradient-to-r from-lime to-neon" style="transform:scaleX(0)"></div>
+      </div>
+    </div>
+  </div>
+
+  <div data-pre-flash class="pointer-events-none absolute left-1/2 top-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon opacity-0 blur-2xl"></div>
+</div>

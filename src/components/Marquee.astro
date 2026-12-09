@@ -1,0 +1,21 @@
+---
+import { marquee } from '../data/services';
+const items = [...marquee, ...marquee];
+---
+
+<div data-vel-rate class="marquee relative overflow-hidden border-y border-lime/30 bg-lime py-4 text-ink">
+  <div class="marquee-track flex">
+    {
+      [0, 1].map((n) => (
+        <ul class="flex shrink-0 items-center" aria-hidden={n === 1 ? 'true' : undefined}>
+          {items.map((t) => (
+            <li class="flex items-center whitespace-nowrap text-lg font-black uppercase tracking-wide md:text-2xl">
+              <span class="px-6">{t}</span>
+              <span aria-hidden="true" class="text-royal">✕</span>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>

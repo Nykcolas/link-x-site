@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { residential } from '../data/services';
+import { plans, planPrice } from '../data/plans';
+import { home } from '../data/story';
+import { waUrl } from '../lib/whatsapp';
+
+const scenes = residential.map((p, i) => ({ ...p, plan: plans.find((pl) => pl.id === home.planIds[i])! }));
+---
+
+<!-- Ato 3. Sem JS (ou com movimento reduzido) as cenas ficam empilhadas; com JS viram uma cena fixa com corte diagonal. -->
+<section id="em-casa" aria-labelledby="casa-title" class="relative bg-ink">
+  <div data-stage class="relative">
+    <header class="absolute left-0 top-0 z-[20] w-full px-5 pt-24 md:px-10 md:pt-28" style="pointer-events:none">
+      <p class="text-sm font-bold uppercase tracking-[0.35em] text-lime">{home.kicker}</p>
+      <h2 id="casa-title" class="display mt-2 max-w-xl text-3xl text-white md:text-5xl">{home.title}</h2>
+    </header>
+
+    {
+      scenes.map((s, i) => (
+        <article data-scene class="relative flex min-h-[90svh] items-end overflow-hidden pt-52">
+          <Image src={s.image} alt={s.alt} data-scene-img widths={[640, 1100, 1600]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover" loading={i === 0 ? 'eager' : 'lazy'} />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-ink/70 via-transparent to-transparent"></div>
+          <div class="relative z-10 w-full px-5 pb-24 md:px-10 md:pb-28">
+            <p data-scene-in class="text-xs font-black tracking-[0.3em] text-lime">CENA 0{i + 1}</p>
+            <h3 data-scene-in class="display mt-2 text-5xl text-white md:text-8xl">{s.title}</h3>
+            <p data-scene-in class="mt-4 max-w-xl text-base text-white/85 md:text-xl">{s.text}</p>
+            <p data-scene-in class="glass mt-6 inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl px-5 py-3 text-sm font-bold">
+              <span class="text-xs font-black uppercase tracking-widest text-lime">Plano sugerido</span>
+              <span class="text-lg font-black">{s.plan.label}</span>
+              <span class="text-neon">R$ {planPrice(s.plan)}/mês</span>
+              {s.plan.cdnTv && <span class="flex items-center gap-1 text-white/80"><Icon name="tv" class="h-4 w-4" /> CDN TV disponível</span>}
+            </p>
+            <div data-scene-in class="mt-6 flex flex-wrap gap-3">
+              <a href="#planos" class="btn btn-primary !py-3 !text-xs">Ver planos <Icon name="arrow-right" class="h-4 w-4" /></a>
+              <a href={waUrl(`Olá! Quero o plano ${s.plan.label} (R$ ${planPrice(s.plan)}/mês).`)} target="_blank" rel="noopener noreferrer" data-track="plan" data-track-source={`cena-${s.plan.id}`} class="btn btn-ghost !py-3 !text-xs">
+                <Icon name="whatsapp" class="h-4 w-4" /> Assinar este
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+
+    <div class="pointer-events-none absolute bottom-6 left-0 z-[20] hidden w-full items-center justify-between px-5 md:px-10" data-step-bar>
+      <p data-step class="text-sm font-black tabular-nums tracking-widest text-white/80">01 / 03</p>
+      <div class="flex gap-2" aria-hidden="true">
+        {scenes.map(() => <span data-step-dot class="h-1.5 w-10 rounded-full bg-white/20 transition-colors duration-500 data-[on]:bg-lime"></span>)}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { finalCta } from '../data/story';
+import { waUrl } from '../lib/whatsapp';
+
+const word = Array.from({ length: 8 }, () => 'ACELERE');
+---
+
+<section id="acelere" class="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-royal px-0 py-20 md:py-28">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_90%_at_50%_100%,rgba(122,193,66,0.45),transparent_65%)]"></div>
+  <div class="grid-bg absolute inset-0 -z-10 opacity-60"></div>
+
+  <!-- Faixa gigante cuja velocidade acompanha o scroll -->
+  <div class="marquee pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 overflow-hidden opacity-20" aria-hidden="true" data-vel-rate>
+    <div class="marquee-track flex">
+      {
+        [0, 1].map(() => (
+          <div class="flex shrink-0">
+            {word.map((w) => <span class="text-outline display px-8 text-[9rem] leading-none md:text-[16rem]">{w}</span>)}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="relative mx-auto w-full max-w-4xl px-5 text-center">
+    <p data-reveal="up" class="text-sm font-bold uppercase tracking-[0.35em] text-neon">{finalCta.kicker}</p>
+    <h2 data-split class="display mt-4 text-5xl text-white md:text-8xl">{finalCta.title}</h2>
+    <p data-reveal="up" class="mx-auto mt-6 max-w-xl text-lg text-white/90">{finalCta.text}</p>
+    <div data-reveal="up" class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href={waUrl('Olá! Quero assinar a LinkX Telecom.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-source="cta-final" data-magnetic class="btn btn-primary text-base">
+        <Icon name="whatsapp" class="h-5 w-5" /> Assinar pelo WhatsApp
+      </a>
+      <a href="#planos" data-magnetic class="btn bg-white text-royal hover:bg-neon hover:text-ink">Rever os planos</a>
+    </div>
+  </div>
+</section>

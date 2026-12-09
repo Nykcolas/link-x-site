@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { waUrl } from '../lib/whatsapp';
+---
+
+<a
+  href={waUrl('Olá! Vim pelo site da LinkX Telecom.')}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Falar pelo WhatsApp"
+  data-track="whatsapp"
+  data-track-source="flutuante"
+  data-fab
+  class="fixed bottom-5 right-5 z-50 grid h-16 w-16 place-items-center rounded-full bg-lime text-ink shadow-2xl shadow-lime/40 transition-transform hover:scale-110"
+>
+  <span class="absolute inset-0 animate-ping-slow rounded-full bg-lime/60"></span>
+  <Icon name="whatsapp" class="relative h-8 w-8" />
+</a>

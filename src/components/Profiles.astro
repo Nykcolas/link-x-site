@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { business } from '../data/services';
+import { waUrl } from '../lib/whatsapp';
+---
+
+<section id="empresas" class="relative bg-navy py-24 md:py-32">
+  <div class="mx-auto max-w-7xl px-5">
+    <header class="text-center">
+      <p data-reveal="up" class="text-sm font-bold uppercase tracking-[0.35em] text-lime">Para empresas</p>
+      <h2 data-split class="display mt-4 text-4xl leading-none md:text-6xl">Seu negócio <span class="text-gradient">sempre conectado</span></h2>
+      <p data-reveal="up" class="mx-auto mt-5 max-w-2xl text-lg text-white/75">Soluções sob medida para pequenos negócios, operações críticas e eventos. Fale com um consultor.</p>
+    </header>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      {
+        business.map((p) => (
+          <article data-reveal="up" class="group relative h-[28rem] overflow-hidden rounded-3xl bg-ink shadow-2xl md:h-[34rem]">
+            <Image src={p.image} alt={p.alt} widths={[480, 720]} sizes="(min-width: 768px) 33vw, 100vw" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-transparent transition-colors duration-500 group-hover:via-ink/75"></div>
+            <div class="absolute inset-x-0 bottom-0 p-7">
+              <h3 class="text-3xl font-black uppercase leading-none">{p.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-white/85">{p.text}</p>
+              <a href={waUrl(p.message)} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-source={`empresas-${p.title}`} class="mt-5 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-ink transition hover:bg-neon">
+                {p.cta} <Icon name="arrow-right" class="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

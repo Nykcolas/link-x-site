@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import appImg from '../assets/apk-img-link-x.webp';
+import { site } from '../data/site';
+import { promo } from '../data/plans';
+import { promoRules } from '../data/legal';
+import { waUrl } from '../lib/whatsapp';
+
+const ask = 'Consulte nosso atendimento';
+const rules = [
+  ['Condição', `Internet + CDN TV a partir de R$ ${promo.price} nos ${promo.months} primeiros meses`],
+  ['Quem pode aderir', 'Somente novos clientes'],
+  ['CDN TV', `Disponível a partir do plano ${promo.minPlanLabel}`],
+  ['Valor após o período promocional', promoRules.priceAfterPromo || ask],
+  ['Taxa de instalação', promoRules.installationFee || ask],
+  ['Fidelidade', `12 meses${promoRules.loyaltyPenalty ? ` · ${promoRules.loyaltyPenalty}` : ''}`],
+  ['Prazo de instalação', promoRules.installationDeadline || ask],
+  ['Validade da promoção', promoRules.validUntil || ask],
+];
+const close =
+  'absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-lime hover:text-ink';
+---
+
+<dialog id="modal-app" aria-labelledby="modal-app-title" class="m-auto w-[min(56rem,92vw)] overflow-hidden rounded-3xl bg-navy text-white shadow-2xl">
+  <form method="dialog"><button class={close} aria-label="Fechar"><Icon name="x" class="h-5 w-5" /></button></form>
+  <div class="grid max-h-[90svh] overflow-y-auto md:grid-cols-2">
+    <div class="grid place-items-center bg-royal p-8">
+      <Image src={appImg} alt="Aplicativo LinkX" widths={[240, 480]} sizes="200px" class="w-44 -rotate-6 rounded-[2rem] border-8 border-ink shadow-2xl" loading="lazy" />
+    </div>
+    <div class="p-8 md:p-10">
+      <h2 id="modal-app-title" class="text-3xl font-black uppercase leading-tight">Central do cliente <span class="text-lime">no app</span></h2>
+      <p class="mt-4 text-white/75">Retire a 2ª via do boleto em segundos, faça o desbloqueio de confiança, consulte seu contrato e muito mais.</p>
+      <div class="mt-6 flex flex-col gap-3">
+        <a href={site.apps.ios} target="_blank" rel="noopener noreferrer" data-track="app" data-track-source="modal-ios" class="btn btn-ghost">Baixar na App Store</a>
+        <a href={site.apps.android} target="_blank" rel="noopener noreferrer" data-track="app" data-track-source="modal-android" class="btn btn-primary">Baixar no Google Play</a>
+      </div>
+      <p class="mt-6 text-center text-xs text-white/50">Precisa de ajuda com o acesso?</p>
+      <a href={waUrl('Olá, preciso de ajuda com a Central do Cliente / 2ª via do boleto.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-source="modal-app" class="mt-1 block text-center text-sm font-bold text-lime hover:underline">Falar com o suporte pelo WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="modal-promo" aria-labelledby="modal-promo-title" class="m-auto w-[min(40rem,92vw)] overflow-hidden rounded-3xl bg-navy text-white shadow-2xl">
+  <form method="dialog"><button class={close} aria-label="Fechar"><Icon name="x" class="h-5 w-5" /></button></form>
+  <div class="max-h-[90svh] overflow-y-auto p-8 md:p-10">
+    <h2 id="modal-promo-title" class="pr-10 text-2xl font-black uppercase leading-tight md:text-3xl">Regulamento da promoção <span class="text-sun">Internet + CDN TV</span></h2>
+    <dl class="mt-6 divide-y divide-white/10 text-sm">
+      {
+        rules.map(([k, v]) => (
+          <div class="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-lime">{k}</dt>
+            <dd class="text-white/85">{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-5 text-xs leading-relaxed text-white/50">Sujeito à análise de viabilidade técnica no endereço. O contrato e todas as condições são apresentados antes da contratação.</p>
+    <a href={waUrl('Olá! Quero saber as condições da promoção Internet + CDN TV.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-source="modal-promo" class="btn btn-primary mt-6 w-full">
+      <Icon name="whatsapp" class="h-5 w-5" /> Falar com o atendimento
+    </a>
+  </div>
+</dialog>

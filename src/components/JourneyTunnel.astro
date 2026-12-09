@@ -1,0 +1,32 @@
+---
+import { journey } from '../data/story';
+---
+
+<!-- Ato 2. O texto fica no HTML; com JS vira uma cena fixa guiada pelo scroll. Sem fundo: o túnel WebGL aparece atrás. -->
+<section id="viagem" aria-labelledby="viagem-title" class="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-5 py-24 text-center">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(1,8,20,0.15)_20%,rgba(1,8,20,0.9)_100%)]"></div>
+
+  <div class="mx-auto w-full max-w-5xl">
+    <div data-j-title>
+      <h2 id="viagem-title" class="display text-2xl text-white/90 md:text-4xl">{journey.title}</h2>
+    </div>
+
+    <p data-j-value class="display mt-4 whitespace-nowrap text-[length:min(15vw,10.5rem)] leading-none tabular-nums text-gradient drop-shadow-[0_0_40px_rgba(122,193,66,0.45)]">1 GIGA</p>
+
+    <ol data-caps class="mt-6 grid gap-6 md:grid-cols-3">
+      {
+        journey.captions.map((c) => (
+          <li data-cap class="mx-auto max-w-md">
+            <p class="text-xs font-black tracking-[0.3em] text-lime">{c.n}</p>
+            <h3 class="mt-2 text-2xl font-black uppercase md:text-3xl">{c.title}</h3>
+            <p class="mt-2 text-base text-white/80 md:text-lg">{c.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="absolute bottom-10 left-1/2 h-1 w-56 -translate-x-1/2 overflow-hidden rounded-full bg-white/15 max-md:bottom-6" aria-hidden="true">
+    <div data-j-bar class="h-full w-full origin-left bg-gradient-to-r from-lime to-neon"></div>
+  </div>
+</section>

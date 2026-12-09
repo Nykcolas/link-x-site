@@ -1,0 +1,37 @@
+<div
+  id="consent"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="consent-title"
+  hidden
+  class="fixed inset-x-3 bottom-3 z-[80] mx-auto max-w-3xl rounded-3xl border border-white/15 bg-navy/95 p-5 text-white shadow-2xl shadow-black/60 backdrop-blur-xl md:bottom-6 md:p-7"
+>
+  <h2 id="consent-title" class="text-lg font-extrabold">Sua privacidade importa</h2>
+  <p class="mt-2 text-sm leading-relaxed text-white/75">
+    Usamos cookies essenciais para o site funcionar e, com a sua permissão, cookies de estatísticas e de marketing para melhorar sua experiência e medir nossas campanhas.
+    Veja a <a href="/politica-de-cookies" class="font-semibold text-neon underline">Política de Cookies</a> e a
+    <a href="/politica-de-privacidade" class="font-semibold text-neon underline">Política de Privacidade</a>.
+  </p>
+
+  <div id="consent-prefs" hidden class="mt-4 space-y-3 rounded-2xl bg-white/5 p-4 text-sm">
+    <label class="flex items-start gap-3 opacity-70">
+      <input type="checkbox" checked disabled class="mt-1 h-4 w-4 accent-lime" />
+      <span><strong>Essenciais</strong><br /><span class="text-white/60">Necessários para o funcionamento do site. Sempre ativos.</span></span>
+    </label>
+    <label class="flex items-start gap-3">
+      <input id="consent-analytics" type="checkbox" class="mt-1 h-4 w-4 accent-lime" />
+      <span><strong>Estatísticas</strong><br /><span class="text-white/60">Google Analytics: entender como o site é usado.</span></span>
+    </label>
+    <label class="flex items-start gap-3">
+      <input id="consent-marketing" type="checkbox" class="mt-1 h-4 w-4 accent-lime" />
+      <span><strong>Marketing</strong><br /><span class="text-white/60">Meta Pixel: medir e melhorar anúncios.</span></span>
+    </label>
+  </div>
+
+  <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <button type="button" id="consent-accept" class="btn btn-primary !py-3 !text-xs">Aceitar todos</button>
+    <button type="button" id="consent-reject" class="btn btn-ghost !py-3 !text-xs">Recusar</button>
+    <button type="button" id="consent-custom" class="px-3 py-2 text-xs font-bold uppercase tracking-wider text-white/70 underline underline-offset-4 hover:text-neon">Personalizar</button>
+    <button type="button" id="consent-save" hidden class="btn btn-ghost !py-3 !text-xs">Salvar escolhas</button>
+  </div>
+</div>

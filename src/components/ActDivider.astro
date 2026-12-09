@@ -1,0 +1,27 @@
+---
+interface Props {
+  /** Cor do bloco seguinte (preenche o triângulo inferior). Sem cor = só a linha de luz. */
+  fill?: string;
+  class?: string;
+}
+const { fill, class: className = '' } = Astro.props;
+---
+
+<!-- Corte diagonal entre atos, com uma linha de luz que "dispara" ao entrar na tela. -->
+<div data-divider aria-hidden="true" class={`pointer-events-none relative z-10 h-14 md:h-24 ${className}`}>
+  <svg viewBox="0 0 100 10" preserveAspectRatio="none" class="absolute inset-0 h-full w-full overflow-visible" style={fill ? `color:${fill}` : undefined}>
+    {fill && <polygon points="0,10 100,0 100,10.2 0,10.2" fill="currentColor" />}
+    <line
+      data-divider-line
+      x1="0"
+      y1="10"
+      x2="100"
+      y2="0"
+      pathLength="1"
+      stroke="#a6f06b"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      vector-effect="non-scaling-stroke"
+      style="stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 8px #7ac142)"></line>
+  </svg>
+</div>

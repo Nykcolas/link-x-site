@@ -1,0 +1,305 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/montserrat/wght-italic.css';
+@import 'lenis/dist/lenis.css';
+
+/* legacy/ é o site antigo (arquivo morto): o Tailwind não deve gerar utilitários a partir dele */
+@source not "../../legacy";
+
+/* Fallback com métricas ajustadas à Montserrat: a troca de fonte não move o layout (CLS). */
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica'), local('Arimo');
+  font-weight: 100 599;
+  size-adjust: 110.5%;
+  ascent-override: 87.6%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Helvetica Bold'), local('Arimo Bold');
+  font-weight: 600 900;
+  size-adjust: 111%;
+  ascent-override: 87.2%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: 'Montserrat Variable', 'Montserrat Fallback', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #010814;
+  --color-navy: #021024;
+  --color-royal: #004aad;
+  --color-lime: #7ac142;
+  --color-neon: #a6f06b;
+  --color-sun: #ffd21f;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes ping-slow {
+    75%, 100% { transform: scale(2.2); opacity: 0; }
+  }
+}
+
+@property --a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html {
+  background: var(--color-ink);
+  color: #fff;
+  scroll-padding-top: 6rem;
+}
+/* Seções com pin: o salto nativo do #fragmento cai exatamente no início do pin (anula o scroll-padding). */
+.js #viagem,
+.js #em-casa,
+.js #planos {
+  scroll-margin-top: -6rem;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 3px solid var(--color-neon);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Motion: estados iniciais (só com JS e sem reduced-motion) ---------- */
+.js [data-reveal='up'] { opacity: 0; transform: translateY(48px); }
+.js [data-reveal='left'] { opacity: 0; transform: translateX(-64px); }
+.js [data-reveal='right'] { opacity: 0; transform: translateX(64px); }
+.js [data-reveal='scale'] { opacity: 0; transform: scale(0.9); }
+.js .split-ready:not([data-split-hero]) .wi { transform: translateY(110%); }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.1em 0.12em 0; margin: 0 -0.1em -0.12em 0; }
+.wi { display: inline-block; will-change: transform; }
+
+/* ---------- Componentes ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 0.95rem 1.75rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
+  isolation: isolate;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.5) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.7s;
+}
+.btn:hover::after { transform: translateX(120%); }
+.btn-primary {
+  background: var(--color-lime);
+  color: var(--color-ink);
+  box-shadow: 0 10px 40px -8px rgba(122, 193, 66, 0.65);
+}
+.btn-primary:hover { background: var(--color-neon); box-shadow: 0 14px 50px -6px rgba(166, 240, 107, 0.8); }
+.btn-ghost {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { border-color: var(--color-neon); color: var(--color-neon); }
+
+.text-gradient {
+  background: linear-gradient(95deg, var(--color-lime) 10%, var(--color-neon) 55%, #d5ff9f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(122, 193, 66, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 193, 66, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 85%);
+}
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+}
+.streak {
+  position: absolute;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--color-neon), transparent);
+  filter: drop-shadow(0 0 8px var(--color-lime));
+  animation: streak 3.2s linear infinite;
+}
+@keyframes streak {
+  from { transform: translateX(-30vw) rotate(-18deg); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  to { transform: translateX(110vw) rotate(-18deg); opacity: 0; }
+}
+
+/* Borda rotativa do plano em destaque */
+.ring-spin { position: relative; border-radius: 1.75rem; padding: 3px; }
+.ring-spin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from var(--a), var(--color-lime), #fff, var(--color-royal), var(--color-neon), var(--color-lime));
+  animation: spin-a 4s linear infinite;
+  filter: drop-shadow(0 0 22px rgba(122, 193, 66, 0.55));
+}
+@keyframes spin-a { to { --a: 360deg; } }
+
+.plan-card {
+  transform-style: preserve-3d;
+  transition: box-shadow 0.4s;
+}
+.plan-card:hover { box-shadow: 0 30px 80px -20px rgba(122, 193, 66, 0.5); }
+
+.marquee-track { animation: var(--animate-marquee); width: max-content; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.prose-legal h2 { font-size: 1.4rem; font-weight: 800; margin: 2.25rem 0 0.75rem; color: #fff; }
+.prose-legal h3 { font-size: 1.1rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--color-neon); }
+.prose-legal p, .prose-legal li { line-height: 1.75; color: rgba(255, 255, 255, 0.82); }
+.prose-legal p { margin: 0.75rem 0; }
+.prose-legal ul { list-style: disc; padding-left: 1.5rem; margin: 0.75rem 0; }
+.prose-legal a { color: var(--color-neon); text-decoration: underline; }
+.prose-legal table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+.prose-legal th, .prose-legal td { border: 1px solid rgba(255, 255, 255, 0.15); padding: 0.6rem; text-align: left; }
+.prose-legal th { background: rgba(255, 255, 255, 0.06); }
+
+dialog::backdrop { background: rgba(1, 8, 20, 0.82); backdrop-filter: blur(6px); }
+dialog[open] { animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes pop { from { opacity: 0; transform: scale(0.92) translateY(16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track { animation: none; }
+}
+
+/* Texto em gradiente também nas palavras divididas (evita bug de background-clip com filhos transformados) */
+.text-gradient .wi {
+  background: linear-gradient(95deg, var(--color-lime) 10%, var(--color-neon) 55%, #d5ff9f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.js [data-split]:not([data-split-hero]):not(.split-ready) { visibility: hidden; }
+.plan-card { transform-style: flat; }
+
+/* ================= v2.1: identidade de velocidade ================= */
+
+/* Título de impacto: itálico pesado, inclinado para frente */
+.display {
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+}
+
+/* Preloader: só existe com JS, em todo carregamento da home */
+#preloader { display: none; }
+.preloading #preloader { display: block; }
+html.preloading { overflow: hidden; }
+
+/* Com WebGL ativo, as linhas CSS do hero saem de cena */
+.gl .streak { display: none; }
+
+/* Cenas fixas: sem JS ficam empilhadas; com JS viram palco */
+[data-pinned] [data-stage] { height: 100svh; overflow: hidden; }
+[data-pinned] [data-scene] { position: absolute; inset: 0; min-height: 0; }
+[data-pinned] [data-step-bar] { display: flex; }
+[data-pinned] [data-caps] { position: relative; min-height: 11rem; display: block; }
+[data-pinned] [data-cap] { position: absolute; inset: 0 0 auto 0; }
+[data-pinned][id='viagem'] { height: 100svh; }
+
+/* Trilho "fio da fibra" */
+.rail-stop[data-active] .rail-dot {
+  background: var(--color-lime);
+  border-color: var(--color-neon);
+  transform: scale(1.5);
+  box-shadow: 0 0 14px var(--color-lime);
+}
+.rail-stop[data-active] .rail-label { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  #preloader { display: none !important; }
+}
+
+/* Planos: com JS vira cena fixa e a trilha de cartões desliza (ver motion/plans.ts) */
+[data-pinned][id='planos'] {
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 4.5rem 1rem;
+  overflow: clip; /* clip (e não hidden): o foco num cartão fora da tela não rola a seção */
+}
+[data-pinned] [data-plans-viewport] { padding-inline: 0; }
+[data-pinned] #plans-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 1.75rem 0 1rem;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+[data-pinned] [data-plan] {
+  flex: none;
+  width: min(80vw, 22rem);
+  scroll-snap-align: none;
+  will-change: transform, opacity;
+}
+[data-pinned] .plan-card {
+  box-shadow: 0 30px 90px -24px rgba(122, 193, 66, calc(var(--glow, 0) * 0.7));
+}
+[data-pinned] [data-plans-note] { margin-top: 1rem; }
+[data-pinned] #plans-dots { margin-top: 0.5rem; }
+
+/* Planos fixos: o botão flutuante do WhatsApp e o rótulo do trilho não cobrem as condições da oferta */
+[data-fab] { transition: transform 0.3s, opacity 0.3s, visibility 0.3s; }
+html[data-plans-pinned] [data-fab] { opacity: 0; visibility: hidden; pointer-events: none; }
+html[data-plans-pinned] .rail-stop:not(:hover):not(:focus-visible) .rail-label { opacity: 0; }
+
+/* Alvo de âncora recebe foco por script (tabindex=-1): sem contorno na seção inteira */
+[tabindex='-1']:focus { outline: none; }
+

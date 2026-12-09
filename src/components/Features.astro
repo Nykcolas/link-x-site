@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { differentials } from '../data/services';
+---
+
+<section id="diferenciais" class="relative bg-ink py-24 md:py-32">
+  <div class="mx-auto max-w-7xl px-5">
+    <header class="max-w-2xl">
+      <p data-reveal="up" class="text-sm font-bold uppercase tracking-[0.35em] text-lime">Por que a LinkX</p>
+      <h2 data-split class="mt-4 text-4xl font-black uppercase leading-none md:text-6xl">Conexão para o <span class="text-gradient">seu dia a dia</span></h2>
+    </header>
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        differentials.map((d, i) => (
+          <article data-reveal="up" data-tilt class="glass group relative overflow-hidden rounded-3xl p-7 transition-colors hover:border-lime/60">
+            <span class="absolute -right-6 -top-6 text-9xl font-black text-white/[0.04]" aria-hidden="true">{i + 1}</span>
+            <span class="grid h-14 w-14 place-items-center rounded-2xl bg-lime text-ink transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
+              <Icon name={d.icon} class="h-7 w-7" />
+            </span>
+            <h3 class="mt-6 text-xl font-extrabold">{d.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/70">{d.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

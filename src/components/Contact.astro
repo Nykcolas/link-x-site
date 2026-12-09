@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { subjects } from '../data/services';
+
+const field =
+  'w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-white placeholder:text-white/40 outline-none transition focus:border-lime focus:ring-2 focus:ring-lime/40';
+---
+
+<section id="contato" class="relative overflow-hidden bg-ink py-24 md:py-32">
+  <div class="absolute -right-40 top-0 h-[28rem] w-[28rem] rounded-full bg-royal/40 blur-3xl"></div>
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <p data-reveal="up" class="text-sm font-bold uppercase tracking-[0.35em] text-lime">Fale conosco</p>
+      <h2 data-split class="mt-4 text-4xl font-black uppercase leading-none md:text-6xl">Estamos prontos <span class="text-gradient">para te atender</span></h2>
+      <ul class="mt-10 space-y-4">
+        <li data-reveal="up">
+          <a href={site.whatsapp.tel ? `tel:${site.whatsapp.tel}` : '#'} data-track="phone" data-track-source="contato" class="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-lime/60">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-lime text-ink"><Icon name="phone" class="h-6 w-6" /></span>
+            <span><span class="block text-xs font-bold uppercase tracking-wider text-lime">WhatsApp e telefone</span><span class="text-xl font-extrabold">{site.whatsapp.display}</span></span>
+          </a>
+        </li>
+        <li data-reveal="up">
+          <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" class="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-lime/60">
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-lime text-ink"><Icon name="pin" class="h-6 w-6" /></span>
+            <span><span class="block text-xs font-bold uppercase tracking-wider text-lime">Endereço</span><span class="font-semibold">{site.address.street} - {site.address.district}, {site.address.city} - {site.address.state}, {site.address.zip}</span></span>
+          </a>
+        </li>
+        <li data-reveal="up">
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-lime/60">
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-lime text-ink"><Icon name="instagram" class="h-6 w-6" /></span>
+            <span><span class="block text-xs font-bold uppercase tracking-wider text-lime">Instagram</span><span class="text-lg font-extrabold">@linkxtelecom</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div data-reveal="up" class="glass rounded-3xl p-6 md:p-10">
+      <form id="contact-form" class="space-y-5" novalidate>
+        <div>
+          <label for="nome" class="mb-2 block text-sm font-bold">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required placeholder="Seu nome" class={field} />
+        </div>
+        <div>
+          <label for="assunto" class="mb-2 block text-sm font-bold">Assunto</label>
+          <select id="assunto" name="assunto" required class={`${field} [&>option]:text-navy`}>
+            <option value="" disabled selected>Selecione um assunto</option>
+            {subjects.map((s) => <option value={s}>{s}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="mensagem" class="mb-2 block text-sm font-bold">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Como podemos ajudar?" class={`${field} resize-none`}></textarea>
+        </div>
+        <p id="form-error" role="alert" class="hidden text-sm font-semibold text-red-300"></p>
+        <button type="submit" data-magnetic class="btn btn-primary w-full">
+          <Icon name="whatsapp" class="h-5 w-5" /> Enviar mensagem no WhatsApp
+        </button>
+        <p class="text-xs leading-relaxed text-white/50">
+          Ao enviar, você será direcionado ao WhatsApp com a mensagem pronta. Seus dados são tratados conforme a
+          <a href="/politica-de-privacidade" class="underline hover:text-neon">Política de Privacidade</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
