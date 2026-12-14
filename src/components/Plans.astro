@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { plans, planFeatures, planPrice } from '../data/plans';
 import { waUrl } from '../lib/whatsapp';
+import { signupUrl } from '../lib/signup';
 ---
 
 <section id="planos" class="relative overflow-hidden bg-gradient-to-b from-navy via-ink to-navy py-24 md:py-32">
@@ -58,17 +59,41 @@ import { waUrl } from '../lib/whatsapp';
                   )}
                 </ul>
 
-                <div class="mt-auto px-6 pb-6">
-                  <a
-                    href={waUrl(`Olá! Quero assinar o plano ${p.label} (R$ ${planPrice(p)}/mês).`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track="plan"
-                    data-track-source={`plano-${p.id}`}
-                    class:list={['btn w-full', p.featured ? 'btn-primary' : 'bg-navy text-white hover:bg-royal']}
-                  >
-                    Eu quero <Icon name="arrow-right" class="h-4 w-4" />
-                  </a>
+                <div class="mt-auto space-y-3 px-6 pb-6">
+                  {signupUrl(p) ? (
+                    <>
+                      {/* Auto-cadastro no Link-X: mesma aba, o plano já chega marcado lá. */}
+                      <a
+                        href={signupUrl(p)}
+                        data-track="signup"
+                        data-track-source={`plano-${p.id}`}
+                        class:list={['btn w-full', p.featured ? 'btn-primary' : 'bg-navy text-white hover:bg-royal']}
+                      >
+                        Assinar online <Icon name="arrow-right" class="h-4 w-4" />
+                      </a>
+                      <a
+                        href={waUrl(`Olá! Quero assinar o plano ${p.label} (R$ ${planPrice(p)}/mês).`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track="plan"
+                        data-track-source={`plano-${p.id}`}
+                        class="block text-center text-sm font-bold text-navy/70 underline-offset-4 hover:text-royal hover:underline"
+                      >
+                        Prefiro pelo WhatsApp
+                      </a>
+                    </>
+                  ) : (
+                    <a
+                      href={waUrl(`Olá! Quero assinar o plano ${p.label} (R$ ${planPrice(p)}/mês).`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track="plan"
+                      data-track-source={`plano-${p.id}`}
+                      class:list={['btn w-full', p.featured ? 'btn-primary' : 'bg-navy text-white hover:bg-royal']}
+                    >
+                      Eu quero <Icon name="arrow-right" class="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
               </article>
             </div>

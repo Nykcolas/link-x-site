@@ -34,5 +34,7 @@ export const site = {
     gaId: import.meta.env.PUBLIC_GA_ID ?? '',
     pixelId: import.meta.env.PUBLIC_META_PIXEL_ID ?? '',
     gscVerification: import.meta.env.PUBLIC_GSC_VERIFICATION ?? '',
+    // Auto-cadastro no Link-X (ex.: https://empresa.linkx.digital/cadastro). Vazio = só WhatsApp.
+    signupUrl: import.meta.env.PUBLIC_SIGNUP_URL ?? '',
   },
 } as const;

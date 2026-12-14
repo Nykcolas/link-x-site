@@ -73,7 +73,7 @@ export function applyConsent(c: Consent | null) {
   if (c.marketing) loadPixel();
 }
 
-const LEAD_TYPES = new Set(['whatsapp', 'plan', 'form']);
+const LEAD_TYPES = new Set(['whatsapp', 'plan', 'form', 'signup']);
 
 export function track(type: string, source = '') {
   const c = getConsent();

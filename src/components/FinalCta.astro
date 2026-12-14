@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { finalCta } from '../data/story';
 import { waUrl } from '../lib/whatsapp';
+import { signupUrl } from '../lib/signup';
 
 const word = Array.from({ length: 8 }, () => 'ACELERE');
 ---
@@ -28,7 +29,12 @@ const word = Array.from({ length: 8 }, () => 'ACELERE');
     <h2 data-split class="display mt-4 text-5xl text-white md:text-8xl">{finalCta.title}</h2>
     <p data-reveal="up" class="mx-auto mt-6 max-w-xl text-lg text-white/90">{finalCta.text}</p>
     <div data-reveal="up" class="mt-10 flex flex-wrap items-center justify-center gap-4">
-      <a href={waUrl('Olá! Quero assinar a LinkX Telecom.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-source="cta-final" data-magnetic class="btn btn-primary text-base">
+      {signupUrl() && (
+        <a href={signupUrl()} data-track="signup" data-track-source="cta-final" data-magnetic class="btn btn-primary text-base">
+          Assinar online <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+      )}
+      <a href={waUrl('Olá! Quero assinar a LinkX Telecom.')} target="_blank" rel="noopener noreferrer" data-track="whatsapp" data-track-source="cta-final" data-magnetic class:list={['btn text-base', signupUrl() ? 'btn-ghost' : 'btn-primary']}>
         <Icon name="whatsapp" class="h-5 w-5" /> Assinar pelo WhatsApp
       </a>
       <a href="#planos" data-magnetic class="btn bg-white text-royal hover:bg-neon hover:text-ink">Rever os planos</a>
